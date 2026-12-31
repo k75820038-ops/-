@@ -28,11 +28,11 @@ enum LibraryPage {
 }
 
 class LibraryHome extends StatefulWidget {
-  const LibraryHome({super.key, this.onToggleLanguage, this.onLogout});
+  const LibraryHome({super.key, this.onToggleLanguage, this.onLogout,this.bell});
 
   final VoidCallback? onToggleLanguage;
   final VoidCallback? onLogout;
-
+  final Widget? bell;
   @override
   State<LibraryHome> createState() => _LibraryHomeState();
 }
@@ -391,6 +391,7 @@ class _LibraryHomeState extends State<LibraryHome> {
           ),
         ),
         title: Text(isArabic ? 'المكتبة' : 'Book Library'),
+        actions: [if (widget.bell != null) widget.bell!],
       ),
       drawer: Drawer(
         backgroundColor: AppColors.primary,

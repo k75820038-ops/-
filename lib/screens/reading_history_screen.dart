@@ -14,7 +14,7 @@ class _ReadingHistoryScreenState extends State<ReadingHistoryScreen> {
 
   Future<List<dynamic>> load() async {
     final response =
-    await ApiClient.instance.get('/home/profile/reading-history?per_page=100');
+    await ApiClient.instance.get('/home/reading-history?per_page=100');
     return response.data['data'] as List;
   }
 

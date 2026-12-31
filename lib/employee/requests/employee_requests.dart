@@ -13,6 +13,7 @@ class RequestItem {
   String reason = '';
   bool deleted = false;
   bool delivered = false;
+  bool returnRequested = false;
   DateTime? dueDate;
   DateTime? returnedAt;
 }
@@ -137,7 +138,8 @@ class _EmployeeRequestsState extends State<EmployeeRequests> {
           : Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          IconButton(
+          if (item.status == ItemStatus.pending)...[
+             IconButton(
             icon: const Icon(Icons.check),
             onPressed: () => send(
               '${request.id}/items/${item.itemId}/approve',
@@ -147,10 +149,10 @@ class _EmployeeRequestsState extends State<EmployeeRequests> {
               },
             ),
           ),
-          IconButton(
+              IconButton(
             icon: const Icon(Icons.close),
             onPressed: () => reject(request, item),
-          ),
+          ),],
           IconButton(
             icon: const Icon(Icons.delete_outline),
             onPressed: () => send(

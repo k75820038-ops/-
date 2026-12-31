@@ -6,7 +6,7 @@
   static final ApiClient instance = ApiClient._();
 
   // Replace this URL when the backend is ready.
-  static const String baseUrl = 'https://sozvqhddnp.sharedwithexpose.com/api';
+  static const String baseUrl = 'https://75uqiw936q.sharedwithexpose.com/api';
 
   late final Dio dio = Dio(
     BaseOptions(

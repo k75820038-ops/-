@@ -11,6 +11,7 @@ import 'package:dio/dio.dart';
 import 'package:library_app/admin/library_home.dart';
 import 'package:library_app/employee/employee_home.dart';
 import 'package:library_app/repositories/api_auth_repository.dart';
+import 'package:library_app/widgets/notification_bell.dart';
 
 class LoginScreen extends StatefulWidget {
   final LocaleProvider localeProvider;
@@ -86,10 +87,18 @@ class _LoginScreenState extends State<LoginScreen> {
             'owner' => LibraryHome(
               onToggleLanguage: toggle,
               onLogout: () => logout(pageContext),
+              bell: NotificationBell(
+                localeProvider: localeProvider,
+                notificationProvider: notificationProvider,
+              ),
             ),
             'employee' => EmployeeHome(
               onToggleLanguage: toggle,
               onLogout: () => logout(pageContext),
+              bell: NotificationBell(
+                localeProvider: localeProvider,
+                notificationProvider: notificationProvider,
+              ),
             ),
              _ => HomeScreen(
               localeProvider: localeProvider,

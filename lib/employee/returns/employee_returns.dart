@@ -69,14 +69,17 @@ class _EmployeeReturnsState extends State<EmployeeReturns> {
                     ? '${tr('Returned', 'رجع')}: ${date(item.returnedAt)}'
                     : '${tr('Due', 'موعد الإرجاع')}: ${date(item.dueDate)}',
               ),
-              trailing: item.returnedAt != null
-                  ? const Icon(Icons.check_circle_outline)
-                  : FilledButton(
-                onPressed: () => confirm(request, item),
-                child: Text(tr('Confirm return', 'تأكيد الاستلام')),
+    trailing: item.returnedAt != null
+    ? const Icon(Icons.check_circle_outline)
+        : item.returnRequested
+    ? FilledButton(
+    onPressed: () => confirm(request, item),
+    child: Text(tr('Confirm return', 'تأكيد الإرجاع')),
+    )
+        : Text(tr('With borrower', 'عند الزبون')),
               ),
             ),
-          ),
+
       ],
     );
   }

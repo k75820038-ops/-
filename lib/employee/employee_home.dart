@@ -12,12 +12,13 @@ import 'package:library_app/repositories/api_staff_orders_repository.dart';
 
 
 class EmployeeHome extends StatefulWidget {
-  const EmployeeHome({super.key,this.onToggleLanguage,this.requests = const [],this.books = const [],this.categories = const {}, this.onLogout,});
+  const EmployeeHome({super.key,this.onToggleLanguage,this.requests = const [],this.books = const [],this.categories = const {}, this.onLogout,this.bell});
   final VoidCallback? onToggleLanguage;
   final List<BorrowRequest> requests;
   final List<EmployeeBook> books;
   final Map<int, String> categories;
   final VoidCallback? onLogout;
+  final Widget? bell;
   @override
   State<EmployeeHome> createState() => _EmployeeHomeState();
 }
@@ -164,6 +165,7 @@ class _EmployeeHomeState extends State<EmployeeHome> {
               ? sections[selectedIndex].titleAr
               : sections[selectedIndex].titleEn,
         ),
+        actions: [if (widget.bell != null) widget.bell!],
       ),
       drawer: Drawer(
         child: SafeArea(

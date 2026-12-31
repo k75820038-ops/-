@@ -40,6 +40,7 @@ class ApiStaffOrdersRepository {
           }
           ..reason = '${i['rejection_reason'] ?? ''}'
           ..delivered = i['actual_pickup_date'] != null
+          ..returnRequested = i['return_requested_at'] != null
           ..dueDate = DateTime.tryParse('${i['due_return_date']}')
           ..returnedAt = DateTime.tryParse('${i['actual_return_date']}'),
     ];
